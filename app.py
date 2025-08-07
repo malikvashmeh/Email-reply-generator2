@@ -3,8 +3,51 @@
 import streamlit as st
 import requests
 import pyperclip
+import requests
+
 
 st.title("AI Email Reply Generator")
+response = requests.get("http://localhost:8000")
+st.write("Response from FastAPI:", response.json())
+
+
+st.markdown("""
+    <style>
+    /* Background and font */
+    .stApp {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 15px;
+    }
+
+    /* Input and text areas */
+    textarea, input, select {
+        background-color: #2c2c2c;
+        color: #ffffff;
+        border-radius: 5px;
+    }
+
+    /* Buttons */
+    .stButton>button, .stDownloadButton>button {
+        background-color: #4a4a4a;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 16px;
+    }
+
+    .stButton>button:hover, .stDownloadButton>button:hover {
+        background-color: #5a5a5a;
+    }
+
+    /* Code block */
+    .stCodeBlock {
+        background-color: #2c2c2c;
+        border-radius: 5px;
+    }
+    </style>
+""", unsafe_allow_html=True)
 
 # Input fields
 subject = st.text_input("Email Subject", placeholder="e.g. Termination Notice")

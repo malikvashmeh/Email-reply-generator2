@@ -2,7 +2,10 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
-from gemini import GeminiReplyGenerator
+from backend.gemini import GeminiReplyGenerator
+
+#import pyclip whatever
+import pyperclip
 
 app = FastAPI()
 

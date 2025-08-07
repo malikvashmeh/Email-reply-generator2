@@ -17,6 +17,7 @@ A simple web app that generates AI-powered email replies using Streamlit (fronte
 - uvicorn
 - python-dotenv
 - google-generativeai
+- pyperclip
 
 ## Setup
 
@@ -28,7 +29,7 @@ A simple web app that generates AI-powered email replies using Streamlit (fronte
    ```
 3. Install dependencies:
    ```bash
-   pip install streamlit requests fastapi uvicorn python-dotenv google-generativeai
+   python -m pip install -r requirements.txt
    ```
 4. Create a `.env` file and add your Google API key:
    ```env
@@ -36,15 +37,15 @@ A simple web app that generates AI-powered email replies using Streamlit (fronte
    ```
 5. Start the FastAPI backend:
    ```bash
-   uvicorn main:app --reload
+   uvicorn backend.main:app --reload
    ```
    If you see an error like `[Errno 98] Address already in use`, stop any running server or use a different port:
    ```bash
-   uvicorn main:app --reload --port 8001
+   uvicorn backend.main:app --reload--port 8001
    ```
 6. In a new terminal, start the Streamlit frontend:
    ```bash
-   streamlit run app.py
+   streamlit run frontend/app.py
    ```
 
 ## Usage
@@ -53,7 +54,7 @@ A simple web app that generates AI-powered email replies using Streamlit (fronte
 - Click "Generate Reply" to get an AI-generated response
 
 ## Notes
-- The backend uses the Gemini model: `models/gemini-2.5-pro` for best results.
+- The backend uses the Gemini model: `gemini-1.5-flash-latest` for fast and high-quality results.
 - If you get a 500 error from the frontend, make sure your backend is running and your Google API key is valid.
 
 ---
